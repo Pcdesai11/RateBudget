@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RateBudget</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #141414;
+      --black: #121212;
+      --paper: #f4f1e8;
+      --yellow: #e2b325;
+      --yellow-soft: #f0d57a;
+      --white: #f7f5ef;
+      --muted: #9b9588;
+      --danger: #d4544a;
+      --line: #2a2a2a;
+      --sans: "DM Sans", "Segoe UI", sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; overflow-x: hidden; }
+    body {
+      color: var(--white);
+      font-family: var(--sans);
+      background: var(--black);
+    }
+    #dotfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.38;
+    }
+    .wrap { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 28px 22px 48px; min-width: 0; }
+    header.hero {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-end;
+      margin-bottom: 22px;
+    }
+    .kicker {
+      color: var(--yellow-soft);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 4.4vw, 44px);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      font-weight: 700;
+    }
+    h1 span { color: var(--yellow); }
+    .lede {
+      max-width: 560px;
+      margin: 10px 0 0;
+      color: #cfc8b8;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .status-stack { display: grid; gap: 10px; justify-items: end; }
+    .pill {
+      border: 1px solid rgba(226, 179, 37, 0.45);
+      background: rgba(20, 20, 20, 0.72);
+      color: var(--yellow-soft);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 7px 12px;
+    }
+    .pill.down { border-color: rgba(212, 84, 74, 0.6); color: #f0b0aa; }
+    .meta-links { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .meta-links a {
+      color: #ddd6c6;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: border-color 180ms ease, color 180ms ease;
+    }
+    .meta-links a:hover { color: var(--yellow-soft); border-color: var(--yellow); }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .orb {
+      background: rgba(20, 20, 20, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .orb strong { font-size: 13px; letter-spacing: 0.08em; color: var(--yellow-soft); }
+    .orb.down strong { color: #f0b0aa; }
+    .orb span { color: var(--muted); font-size: 13px; text-transform: capitalize; }
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      min-width: 0;
+    }
+    .card {
+      background: rgba(244, 241, 232, 0.96);
+      color: var(--ink);
+      padding: 20px;
+      border: 1px solid rgba(20, 20, 20, 0.08);
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+      min-width: 0;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 22px;
+      letter-spacing: -0.03em;
+    }
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #5f5a4f;
+    }
+    input, select, textarea, button { font: inherit; }
+    input, select, textarea {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      border: 1px solid #d8d1c2;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      padding: 10px 12px;
+      transition: border-color 220ms ease, box-shadow 220ms ease;
+    }
+    textarea { min-height: 104px; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row > * { min-width: 0; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    button {
+      border: 0;
+      border-radius: 10px;
+      background: var(--yellow);
+      color: var(--ink);
+      font-weight: 700;
+      padding: 11px 12px;
+      cursor: pointer;
+      transition: filter 220ms ease, background 220ms ease, opacity 220ms ease;
+    }
+    button:hover { filter: brightness(1.03); }
+    button.secondary { background: #1c1c1c; color: var(--yellow-soft); }
+    button:disabled { opacity: 0.55; cursor: wait; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--yellow);
+      outline-offset: 2px;
+    }
+    .reply {
+      margin-top: 16px;
+      background: #171717;
+      color: var(--white);
+      padding: 14px 16px;
+      min-height: 84px;
+      border-radius: 12px;
+    }
+    .reply .chiprow { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip {
+      background: rgba(226, 179, 37, 0.16);
+      color: var(--yellow-soft);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 7px;
+      border-radius: 999px;
+    }
+    .chip.bad { background: rgba(212, 84, 74, 0.2); color: #f0b0aa; }
+    .reply p { margin: 0; font-size: 15px; line-height: 1.5; }
+    pre {
+      margin: 12px 0 0;
+      background: #171717;
+      color: #efe8d6;
+      border-radius: 12px;
+      padding: 12px;
+      overflow: auto;
+      min-height: 112px;
+      max-height: 240px;
+      font-family: var(--mono);
+      font-size: 12px;
+      white-space: pre-wrap;
+    }
+    .team {
+      background: #fff;
+      border: 1px solid #e4dccb;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .team header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+    .team strong { font-size: 16px; }
+    .bar { height: 8px; background: #ece6d8; border-radius: 99px; overflow: hidden; margin-top: 8px; }
+    .bar > span { display: block; height: 100%; background: var(--yellow); transition: width 420ms ease; }
+    .bar.warn > span { background: #e0a14a; }
+    .bar.bad > span { background: var(--danger); }
+    .muted { color: #6d675c; font-size: 13px; }
+    .providers { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 4px; }
+    .providers b {
+      background: #1c1c1c;
+      color: var(--yellow-soft);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .providers b.down { background: #3a1d1b; color: #f0b0aa; }
+    .events { margin-top: 12px; font-family: var(--mono); font-size: 11px; }
+    .events div { padding: 6px 0; border-bottom: 1px solid #e6dfd0; }
+    .note {
+      margin-top: 16px;
+      color: #5f5a4f;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    @media (max-width: 900px) {
+      header.hero, .workspace, .stats, .row, .actions { grid-template-columns: 1fr; display: grid; }
+      header.hero { align-items: start; }
+      .status-stack, .meta-links { justify-items: start; justify-content: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      button, .bar > span, input, select, textarea { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="dotfield" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <div class="kicker">LLM gateway console</div>
+        <h1>Rate<span>Budget</span></h1>
+        <p class="lede">Every completion runs through one proxy: team auth, Redis token buckets, monthly budgets, then OpenAI, Anthropic, or Ollama with failover.</p>
+      </div>
+      <div class="status-stack">
+        <div class="pill" id="readyPill">Checking</div>
+        <div class="meta-links">
+          <a href="/docs">API docs</a>
+          <a href="/metrics">Metrics</a>
+          <a href="http://localhost:3000" target="_blank" rel="noreferrer">Grafana</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="stats" id="providerOrbs">
+      <div class="orb"><strong>—</strong><span>OpenAI</span></div>
+      <div class="orb"><strong>—</strong><span>Anthropic</span></div>
+      <div class="orb"><strong>—</strong><span>Ollama</span></div>
+    </section>
+
+    <div class="workspace">
+      <section class="card">
+        <h2>Send a completion</h2>
+        <div class="row">
+          <div>
+            <label for="apiKey">Team API key</label>
+            <select id="apiKey">
+              <option value="rb_live_platform_demo">platform</option>
+              <option value="rb_live_research_demo">research</option>
+              <option value="rb_live_sandbox_demo">sandbox</option>
+            </select>
+          </div>
+          <div>
+            <label for="model">Model</label>
+            <select id="model">
+              <option>gpt-4o-mini</option>
+              <option>gpt-4o</option>
+              <option>claude-3-5-haiku-latest</option>
+              <option>llama3.2</option>
+            </select>
+          </div>
+        </div>
+        <label for="prompt">Prompt</label>
+        <textarea id="prompt">Explain token buckets in one sentence.</textarea>
+        <div class="actions">
+          <button id="sendBtn">Send request</button>
+          <button class="secondary" id="streamBtn">Stream request</button>
+          <button class="secondary" id="failBtn">Fail OpenAI, then send</button>
+          <button class="secondary" id="recoverBtn">Recover providers</button>
+        </div>
+        <div class="reply" id="reply">
+          <div class="chiprow" id="chips"></div>
+          <p id="replyText">Ready for a request.</p>
+        </div>
+        <label>Raw response</label>
+        <pre id="output">Ready.</pre>
+      </section>
+
+      <section class="card">
+        <h2>Control plane</h2>
+        <label for="adminKey">Admin key</label>
+        <input id="adminKey" value="rb_admin_demo_change_me" />
+        <div class="providers" id="providers">Providers: —</div>
+        <div id="teams"></div>
+        <div class="events" id="events"></div>
+        <div class="note">Grafana lives on port 3000 in the Compose stack. Prometheus scrapes /metrics.</div>
+      </section>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const canvas = document.getElementById("dotfield");
+      const ctx = canvas.getContext("2d");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
+      const layers = 18;
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = document.documentElement.clientWidth;
+        height = document.documentElement.clientHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function draw(now) {
+        pointer.x += (pointer.tx - pointer.x) * 0.028;
+        pointer.y += (pointer.ty - pointer.y) * 0.028;
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = "#121212";
+        ctx.fillRect(0, 0, width, height);
+
+        const t = reduceMotion ? 0 : now;
+        const breathe = reduceMotion ? 1 : 0.97 + 0.03 * Math.sin(t * 0.00028);
+        const cx = width * (0.5 + (pointer.x - 0.5) * 0.02);
+        const cy = height * (0.38 + (pointer.y - 0.5) * 0.016);
+        const unit = Math.min(width, height);
+
+        for (let layer = 0; layer < layers; layer += 1) {
+          const depth = layer / (layers - 1);
+          const radius = unit * (0.36 + depth * 0.52) * breathe;
+          const count = Math.max(26, Math.round((Math.PI * 2 * radius) / 22));
+          const swirl = depth * 0.8 + t * 0.000035;
+          const size = 1.15 + depth * 1.7;
+          ctx.fillStyle = `rgba(226, 179, 37, ${0.08 + depth * 0.18})`;
+          for (let i = 0; i < count; i += 1) {
+            const theta = (i / count) * Math.PI * 2 + swirl;
+            const x = cx + Math.cos(theta) * radius * 1.18;
+            const y = cy + Math.sin(theta) * radius * 0.78;
+            ctx.beginPath();
+            ctx.arc(x, y, size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        const vignette = ctx.createRadialGradient(cx, cy, unit * 0.08, cx, cy, unit * 0.55);
+        vignette.addColorStop(0, "rgba(18,18,18,0.78)");
+        vignette.addColorStop(0.55, "rgba(18,18,18,0.28)");
+        vignette.addColorStop(1, "rgba(18,18,18,0)");
+        ctx.fillStyle = vignette;
+        ctx.fillRect(0, 0, width, height);
+
+        if (!reduceMotion) requestAnimationFrame(draw);
+      }
+
+      window.addEventListener("resize", () => {
+        resize();
+        if (reduceMotion) draw(0);
+      });
+      window.addEventListener("pointermove", (event) => {
+        pointer.tx = event.clientX / Math.max(width, 1);
+        pointer.ty = event.clientY / Math.max(height, 1);
+      });
+      resize();
+      requestAnimationFrame(draw);
+    })();
+
+    const $ = (id) => document.getElementById(id);
+    const output = $("output");
+    const buttons = ["sendBtn", "streamBtn", "failBtn", "recoverBtn"].map($);
+
+    function setBusy(busy) {
+      buttons.forEach((btn) => { btn.disabled = busy; });
+    }
+
+    function setReply(text, chips) {
+      $("replyText").textContent = text;
+      $("chips").innerHTML = (chips || []).map((chip) =>
+        `<span class="chip ${chip.bad ? "bad" : ""}">${chip.label}</span>`
+      ).join("");
+    }
+
+    async function loadModels() {
+      const response = await fetch("/v1/models", {
+        headers: { Authorization: "Bearer " + $("apiKey").value }
+      });
+      if (!response.ok) return;
+      const body = await response.json();
+      const current = $("model").value;
+      $("model").innerHTML = (body.data || []).map((item) =>
+        `<option ${item.id === current ? "selected" : ""}>${item.id}</option>`
+      ).join("");
+    }
+
+    async function refresh() {
+      const ready = await fetch("/ready").then((r) => r.json()).catch(() => null);
+      const pill = $("readyPill");
+      pill.textContent = ready?.ready ? "Ready" : "Not ready";
+      pill.classList.toggle("down", !ready?.ready);
+
+      const overview = await fetch("/admin/overview", {
+        headers: { "X-Admin-Key": $("adminKey").value }
+      }).then((r) => r.json()).catch(() => null);
+
+      if (!overview || overview.detail) {
+        $("providers").textContent = "Admin overview unavailable.";
+        return;
+      }
+
+      const names = ["openai", "anthropic", "ollama"];
+      $("providerOrbs").innerHTML = names.map((name) => {
+        const up = !!overview.providers[name];
+        return `<div class="orb ${up ? "" : "down"}"><strong>${up ? "Up" : "Down"}</strong><span>${name}</span></div>`;
+      }).join("");
+
+      $("providers").innerHTML = Object.entries(overview.providers).map(([name, up]) =>
+        `<b class="${up ? "" : "down"}">${name}${up ? "" : " down"}</b>`
+      ).join("");
+
+      $("teams").innerHTML = overview.teams.map((team) => {
+        const ratio = Math.min(1, team.budget.ratio || 0);
+        const cls = ratio >= 1 ? "bad" : (team.budget.warn ? "warn" : "");
+        return `<article class="team">
+          <header>
+            <strong>${team.name}</strong>
+            <span class="muted">${team.rate_limit.requests_per_second} rps · burst ${team.rate_limit.burst}</span>
+          </header>
+          <div class="muted">$${team.budget.spent_usd.toFixed(6)} / $${team.budget.cap_usd.toFixed(2)}</div>
+          <div class="bar ${cls}"><span style="width:${(ratio * 100).toFixed(1)}%"></span></div>
+        </article>`;
+      }).join("");
+
+      const recent = overview.teams.flatMap((team) =>
+        (team.recent || []).slice(0, 2).map((event) => ({ team: team.name, ...event }))
+      ).slice(0, 6);
+      $("events").innerHTML = recent.length
+        ? recent.map((event) =>
+            `<div>${event.team} · ${event.provider} · ${event.model} · $${Number(event.cost_usd || 0).toFixed(6)}</div>`
+          ).join("")
+        : `<div class="muted">No recent requests yet.</div>`;
+    }
+
+    function headerChips(response, started) {
+      return [
+        { label: `HTTP ${response.status}`, bad: response.status >= 400 },
+        { label: `${(performance.now() - started).toFixed(0)} ms` },
+        { label: response.headers.get("x-ratebudget-provider") || "no provider" },
+        { label: `failover ${response.headers.get("x-ratebudget-failover-count") || "0"}` },
+        { label: `$${response.headers.get("x-ratebudget-cost-usd") || "-"}` }
+      ];
+    }
+
+    async function send(stream) {
+      setBusy(true);
+      setReply(stream ? "Streaming…" : "Sending…", [{ label: "in flight" }]);
+      output.textContent = stream ? "Streaming…" : "Sending…";
+      const started = performance.now();
+      try {
+        const response = await fetch("/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            Authorization: "Bearer " + $("apiKey").value,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            model: $("model").value,
+            stream,
+            messages: [{ role: "user", content: $("prompt").value }]
+          })
+        });
+        const chips = headerChips(response, started);
+        const headers = [
+          "x-request-id",
+          "x-ratebudget-provider",
+          "x-ratebudget-failover-count",
+          "x-ratebudget-cost-usd",
+          "x-ratebudget-remaining-usd",
+          "retry-after"
+        ].map((h) => `${h}: ${response.headers.get(h) || "-"}`).join("\n");
+
+        if (!stream) {
+          const body = await response.text();
+          output.textContent = `HTTP ${response.status} · ${(performance.now() - started).toFixed(0)}ms\n${headers}\n\n${body}`;
+          try {
+            const json = JSON.parse(body);
+            const message = json.choices?.[0]?.message?.content || json.error?.message || body;
+            setReply(message, chips);
+          } catch {
+            setReply(body, chips);
+          }
+        } else {
+          const reader = response.body.getReader();
+          const decoder = new TextDecoder();
+          let text = `HTTP ${response.status}\n${headers}\n\n`;
+          let assembled = "";
+          output.textContent = text;
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            const chunk = decoder.decode(value, { stream: true });
+            text += chunk;
+            output.textContent = text;
+            for (const line of chunk.split("\n")) {
+              if (!line.startsWith("data:")) continue;
+              const data = line.slice(5).trim();
+              if (!data || data === "[DONE]") continue;
+              try {
+                assembled += JSON.parse(data).choices?.[0]?.delta?.content || "";
+              } catch {}
+            }
+            setReply(assembled || "Streaming…", chips);
+          }
+        }
+      } catch (error) {
+        setReply(String(error), [{ label: "request failed", bad: true }]);
+        output.textContent = String(error);
+      } finally {
+        setBusy(false);
+        refresh();
+      }
+    }
+
+    $("sendBtn").onclick = () => send(false);
+    $("streamBtn").onclick = () => send(true);
+    $("failBtn").onclick = async () => {
+      setBusy(true);
+      await fetch("/admin/providers/openai/fail?status_code=503", {
+        method: "POST",
+        headers: { "X-Admin-Key": $("adminKey").value }
+      });
+      await send(false);
+    };
+    $("recoverBtn").onclick = async () => {
+      setBusy(true);
+      for (const name of ["openai", "anthropic", "ollama"]) {
+        await fetch(`/admin/providers/${name}/recover`, {
+          method: "POST",
+          headers: { "X-Admin-Key": $("adminKey").value }
+        });
+      }
+      setReply("Providers recovered.", [{ label: "recovered" }]);
+      output.textContent = "Providers recovered.";
+      setBusy(false);
+      refresh();
+    };
+    $("apiKey").onchange = () => { loadModels(); refresh(); };
+    $("adminKey").onchange = refresh;
+    loadModels();
+    refresh();
+    setInterval(refresh, 4000);
+  </script>
+</body>
+</html>

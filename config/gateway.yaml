@@ -1,0 +1,93 @@
+# RateBudget gateway configuration.
+# API keys here are demo credentials. Rotate them before any shared deployment.
+
+listen:
+  request_timeout_seconds: 60
+  max_failover_attempts: 3
+
+pricing:
+  # USD per 1 million tokens
+  openai:
+    gpt-4o-mini: { prompt: 0.15, completion: 0.60 }
+    gpt-4o: { prompt: 2.50, completion: 10.00 }
+    gpt-4.1-mini: { prompt: 0.40, completion: 1.60 }
+  anthropic:
+    claude-3-5-haiku-latest: { prompt: 0.80, completion: 4.00 }
+    claude-3-5-sonnet-latest: { prompt: 3.00, completion: 15.00 }
+    claude-sonnet-4-0: { prompt: 3.00, completion: 15.00 }
+  ollama:
+    llama3.2: { prompt: 0.0, completion: 0.0 }
+    llama3.1: { prompt: 0.0, completion: 0.0 }
+    mistral: { prompt: 0.0, completion: 0.0 }
+
+models:
+  gpt-4o-mini:
+    routes:
+      - { provider: openai, model: gpt-4o-mini }
+      - { provider: anthropic, model: claude-3-5-haiku-latest }
+      - { provider: ollama, model: llama3.2 }
+  gpt-4o:
+    routes:
+      - { provider: openai, model: gpt-4o }
+      - { provider: anthropic, model: claude-3-5-sonnet-latest }
+      - { provider: ollama, model: llama3.1 }
+  claude-3-5-haiku-latest:
+    routes:
+      - { provider: anthropic, model: claude-3-5-haiku-latest }
+      - { provider: openai, model: gpt-4o-mini }
+      - { provider: ollama, model: llama3.2 }
+  llama3.2:
+    routes:
+      - { provider: ollama, model: llama3.2 }
+      - { provider: openai, model: gpt-4o-mini }
+
+teams:
+  - id: platform
+    name: Platform
+    api_keys:
+      - rb_live_platform_demo
+    rate_limit:
+      requests_per_second: 8
+      burst: 16
+      tokens_per_minute: 120000
+    budget:
+      monthly_usd: 25.0
+      hard_limit: true
+      warn_at_ratio: 0.8
+    allowed_models:
+      - gpt-4o-mini
+      - gpt-4o
+      - claude-3-5-haiku-latest
+      - llama3.2
+
+  - id: research
+    name: Research
+    api_keys:
+      - rb_live_research_demo
+    rate_limit:
+      requests_per_second: 3
+      burst: 6
+      tokens_per_minute: 40000
+    budget:
+      monthly_usd: 10.0
+      hard_limit: true
+      warn_at_ratio: 0.8
+    allowed_models:
+      - gpt-4o-mini
+      - llama3.2
+
+  - id: sandbox
+    name: Sandbox
+    api_keys:
+      - rb_live_sandbox_demo
+    rate_limit:
+      requests_per_second: 1
+      burst: 2
+      tokens_per_minute: 8000
+    budget:
+      monthly_usd: 1.0
+      hard_limit: true
+      warn_at_ratio: 0.5
+    allowed_models:
+      - gpt-4o-mini
+      - llama3.2
