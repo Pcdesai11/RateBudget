@@ -35,15 +35,15 @@
       height: 100%;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.38;
+      opacity: 0.32;
     }
-    .wrap { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 28px 22px 48px; min-width: 0; }
+    .wrap { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 28px 22px 56px; min-width: 0; }
     header.hero {
       display: flex;
       justify-content: space-between;
       gap: 20px;
       align-items: flex-end;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
     .kicker {
       color: var(--yellow-soft);
@@ -55,18 +55,18 @@
     }
     h1 {
       margin: 0;
-      font-size: clamp(32px, 4.4vw, 44px);
-      line-height: 1;
+      font-size: clamp(30px, 4.2vw, 42px);
+      line-height: 1.05;
       letter-spacing: -0.04em;
       font-weight: 700;
     }
     h1 span { color: var(--yellow); }
     .lede {
-      max-width: 560px;
-      margin: 10px 0 0;
+      max-width: 640px;
+      margin: 12px 0 0;
       color: #cfc8b8;
-      font-size: 15px;
-      line-height: 1.5;
+      font-size: 16px;
+      line-height: 1.55;
     }
     .status-stack { display: grid; gap: 10px; justify-items: end; }
     .pill {
@@ -76,7 +76,7 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.04em;
       padding: 7px 12px;
     }
     .pill.down { border-color: rgba(212, 84, 74, 0.6); color: #f0b0aa; }
@@ -91,47 +91,73 @@
       transition: border-color 180ms ease, color 180ms ease;
     }
     .meta-links a:hover { color: var(--yellow-soft); border-color: var(--yellow); }
+    .notice, .steps, .card {
+      background: rgba(244, 241, 232, 0.96);
+      color: var(--ink);
+      border: 1px solid rgba(20, 20, 20, 0.08);
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+    }
+    .notice {
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .notice strong { display: block; margin-bottom: 4px; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .step { min-width: 0; }
+    .step b {
+      display: inline-flex;
+      width: 22px;
+      height: 22px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: #1c1c1c;
+      color: var(--yellow-soft);
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .step strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .step p, .hint, .muted, .note, .plain { margin: 0; color: #5f5a4f; font-size: 13px; line-height: 1.45; }
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .orb {
       background: rgba(20, 20, 20, 0.72);
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
     }
-    .orb strong { font-size: 13px; letter-spacing: 0.08em; color: var(--yellow-soft); }
+    .orb strong { display: block; font-size: 13px; letter-spacing: 0.04em; color: var(--yellow-soft); }
     .orb.down strong { color: #f0b0aa; }
-    .orb span { color: var(--muted); font-size: 13px; text-transform: capitalize; }
+    .orb span { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; }
     .workspace {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: 16px;
       min-width: 0;
     }
-    .card {
-      background: rgba(244, 241, 232, 0.96);
-      color: var(--ink);
-      padding: 20px;
-      border: 1px solid rgba(20, 20, 20, 0.08);
-      border-radius: 18px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
-      min-width: 0;
-    }
+    .card { padding: 20px; min-width: 0; }
     h2 {
-      margin: 0 0 14px;
+      margin: 0 0 8px;
       font-size: 22px;
       letter-spacing: -0.03em;
     }
+    .card > .hint { margin-bottom: 8px; }
     label {
       display: block;
-      margin: 12px 0 6px;
+      margin: 14px 0 6px;
       font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.04em;
@@ -166,7 +192,7 @@
     button:hover { filter: brightness(1.03); }
     button.secondary { background: #1c1c1c; color: var(--yellow-soft); }
     button:disabled { opacity: 0.55; cursor: wait; }
-    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
       outline: 2px solid var(--yellow);
       outline-offset: 2px;
     }
@@ -189,18 +215,39 @@
     }
     .chip.bad { background: rgba(212, 84, 74, 0.2); color: #f0b0aa; }
     .reply p { margin: 0; font-size: 15px; line-height: 1.5; }
+    .plain { margin-top: 10px; color: #3f3b34; }
+    details {
+      margin-top: 12px;
+      border-top: 1px solid #e4dccb;
+      padding-top: 10px;
+    }
+    summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: #5f5a4f;
+    }
     pre {
-      margin: 12px 0 0;
+      margin: 10px 0 0;
       background: #171717;
       color: #efe8d6;
       border-radius: 12px;
       padding: 12px;
       overflow: auto;
-      min-height: 112px;
+      min-height: 88px;
       max-height: 240px;
       font-family: var(--mono);
       font-size: 12px;
       white-space: pre-wrap;
+    }
+    .experiment {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #e4dccb;
+    }
+    .experiment h3, .sidehead {
+      margin: 0 0 6px;
+      font-size: 15px;
     }
     .team {
       background: #fff;
@@ -215,8 +262,7 @@
     .bar > span { display: block; height: 100%; background: var(--yellow); transition: width 420ms ease; }
     .bar.warn > span { background: #e0a14a; }
     .bar.bad > span { background: var(--danger); }
-    .muted { color: #6d675c; font-size: 13px; }
-    .providers { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 4px; }
+    .providers { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 4px; }
     .providers b {
       background: #1c1c1c;
       color: var(--yellow-soft);
@@ -226,16 +272,12 @@
       font-weight: 600;
     }
     .providers b.down { background: #3a1d1b; color: #f0b0aa; }
-    .events { margin-top: 12px; font-family: var(--mono); font-size: 11px; }
-    .events div { padding: 6px 0; border-bottom: 1px solid #e6dfd0; }
-    .note {
-      margin-top: 16px;
-      color: #5f5a4f;
-      font-size: 13px;
-      line-height: 1.45;
-    }
+    .events { margin-top: 8px; font-size: 13px; }
+    .events div { padding: 7px 0; border-bottom: 1px solid #e6dfd0; }
+    .note { margin-top: 14px; }
+    .admin-box { margin-top: 14px; }
     @media (max-width: 900px) {
-      header.hero, .workspace, .stats, .row, .actions { grid-template-columns: 1fr; display: grid; }
+      header.hero, .workspace, .stats, .steps, .row, .actions { grid-template-columns: 1fr; display: grid; }
       header.hero { align-items: start; }
       .status-stack, .meta-links { justify-items: start; justify-content: flex-start; }
     }
@@ -249,72 +291,120 @@
   <div class="wrap">
     <header class="hero">
       <div>
-        <div class="kicker">LLM gateway console</div>
-        <h1>Rate<span>Budget</span></h1>
-        <p class="lede">Every completion runs through one proxy: team auth, Redis token buckets, monthly budgets, then OpenAI, Anthropic, or Ollama with failover.</p>
+        <div class="kicker">Try the gateway</div>
+        <h1>Rate<span>Budget</span> sits in front of your AI models</h1>
+        <p class="lede">Your app does not call OpenAI, Anthropic, or Ollama directly. It sends the prompt here. RateBudget checks which team is calling, whether they are going too fast, and whether they still have monthly budget. Then it asks a model, and if that provider is down it tries the next one.</p>
       </div>
       <div class="status-stack">
-        <div class="pill" id="readyPill">Checking</div>
+        <div class="pill" id="readyPill">Checking gateway</div>
         <div class="meta-links">
           <a href="/docs">API docs</a>
           <a href="/metrics">Metrics</a>
-          <a href="http://localhost:3000" target="_blank" rel="noreferrer">Grafana</a>
+          <a id="grafanaLink" href="http://localhost:3000" target="_blank" rel="noreferrer" hidden>Grafana</a>
         </div>
       </div>
     </header>
 
-    <section class="stats" id="providerOrbs">
-      <div class="orb"><strong>—</strong><span>OpenAI</span></div>
-      <div class="orb"><strong>—</strong><span>Anthropic</span></div>
-      <div class="orb"><strong>—</strong><span>Ollama</span></div>
+    <div class="notice" id="demoNotice">
+      <strong>This is a safe demo.</strong>
+      The teams, keys, and model replies below are samples. You can send prompts, hit a limit, or pretend a provider failed without using a real paid API key.
+    </div>
+
+    <section class="steps" aria-label="What happens to a request">
+      <div class="step">
+        <b>1</b>
+        <strong>Identify the team</strong>
+        <p>Each team has its own key, allowed models, speed limit, and monthly budget.</p>
+      </div>
+      <div class="step">
+        <b>2</b>
+        <strong>Check the speed limit</strong>
+        <p>If a team sends too many requests too quickly, RateBudget rejects the extra calls.</p>
+      </div>
+      <div class="step">
+        <b>3</b>
+        <strong>Check the budget</strong>
+        <p>The call reserves a little spend first, then records the real cost after the model answers.</p>
+      </div>
+      <div class="step">
+        <b>4</b>
+        <strong>Ask a model</strong>
+        <p>The gateway tries the first provider for that model. If it fails, the next provider answers.</p>
+      </div>
+    </section>
+
+    <section class="stats" id="providerOrbs" aria-label="Provider status">
+      <div class="orb"><strong>Checking</strong><span>OpenAI</span></div>
+      <div class="orb"><strong>Checking</strong><span>Anthropic</span></div>
+      <div class="orb"><strong>Checking</strong><span>Ollama</span></div>
     </section>
 
     <div class="workspace">
       <section class="card">
-        <h2>Send a completion</h2>
+        <h2>Start with one prompt</h2>
+        <p class="hint">Leave the sample text if you want. Choose a team, then send. The answer, provider, time, and cost will show up underneath.</p>
         <div class="row">
           <div>
-            <label for="apiKey">Team API key</label>
+            <label for="apiKey">Which team is calling?</label>
             <select id="apiKey">
-              <option value="rb_live_platform_demo">platform</option>
-              <option value="rb_live_research_demo">research</option>
-              <option value="rb_live_sandbox_demo">sandbox</option>
+              <option value="rb_live_platform_demo">Platform · higher limits</option>
+              <option value="rb_live_research_demo">Research · mid limits</option>
+              <option value="rb_live_sandbox_demo">Sandbox · easy to hit the limit</option>
             </select>
           </div>
           <div>
-            <label for="model">Model</label>
+            <label for="model">Which model should answer?</label>
             <select id="model">
-              <option>gpt-4o-mini</option>
-              <option>gpt-4o</option>
-              <option>claude-3-5-haiku-latest</option>
-              <option>llama3.2</option>
+              <option value="gpt-4o-mini">GPT-4o mini</option>
+              <option value="gpt-4o">GPT-4o</option>
+              <option value="claude-3-5-haiku-latest">Claude 3.5 Haiku</option>
+              <option value="llama3.2">Llama 3.2</option>
             </select>
           </div>
         </div>
-        <label for="prompt">Prompt</label>
+        <p class="hint" id="teamHint">Platform can send more requests and has a $25 monthly budget. It can use every demo model.</p>
+        <label for="prompt">What should the model answer?</label>
         <textarea id="prompt">Explain token buckets in one sentence.</textarea>
         <div class="actions">
-          <button id="sendBtn">Send request</button>
-          <button class="secondary" id="streamBtn">Stream request</button>
-          <button class="secondary" id="failBtn">Fail OpenAI, then send</button>
-          <button class="secondary" id="recoverBtn">Recover providers</button>
+          <button id="sendBtn">Send this prompt</button>
+          <button class="secondary" id="streamBtn">Stream the answer</button>
         </div>
         <div class="reply" id="reply">
           <div class="chiprow" id="chips"></div>
-          <p id="replyText">Ready for a request.</p>
+          <p id="replyText">Nothing sent yet. After you send, the model’s answer appears here.</p>
         </div>
-        <label>Raw response</label>
-        <pre id="output">Ready.</pre>
+        <p class="plain" id="resultPlain">You will also see who answered, how long it took, and what the call cost.</p>
+        <details>
+          <summary>Show the raw API response</summary>
+          <pre id="output">No request yet.</pre>
+        </details>
+
+        <div class="experiment">
+          <h3>Optional: watch failover</h3>
+          <p class="hint">This pretends OpenAI is down, then sends the same kind of request. For GPT-4o mini, Anthropic should answer instead. Restore the providers when you are done.</p>
+          <div class="actions">
+            <button class="secondary" id="failBtn">Pretend OpenAI is down</button>
+            <button class="secondary" id="recoverBtn">Restore providers</button>
+          </div>
+        </div>
       </section>
 
       <section class="card">
-        <h2>Control plane</h2>
-        <label for="adminKey">Admin key</label>
-        <input id="adminKey" value="rb_admin_demo_change_me" />
-        <div class="providers" id="providers">Providers: —</div>
-        <div id="teams"></div>
-        <div class="events" id="events"></div>
-        <div class="note">Grafana lives on port 3000 in the Compose stack. Prometheus scrapes /metrics.</div>
+        <h2>What is happening now</h2>
+        <p class="hint">These numbers update as requests go through. Spend is tiny in this demo because the replies are short.</p>
+        <h3 class="sidehead">Providers</h3>
+        <div class="providers" id="providers">Checking providers…</div>
+        <h3 class="sidehead" style="margin-top:16px">Team budgets</h3>
+        <div id="teams"><p class="muted">Loading team budgets…</p></div>
+        <h3 class="sidehead" style="margin-top:16px">Recent calls</h3>
+        <div class="events" id="events"><div class="muted">No calls yet. Send a prompt to see one here.</div></div>
+        <details class="admin-box">
+          <summary>Operator key for this demo</summary>
+          <label for="adminKey">Admin key</label>
+          <input id="adminKey" value="rb_admin_demo_change_me" />
+          <p class="note">The live numbers above use this demo admin key. Change it only if you are running your own gateway.</p>
+        </details>
+        <p class="note" id="opsNote">API docs describe the same request path your app would call. Metrics are available at /metrics.</p>
       </section>
     </div>
   </div>
@@ -395,6 +485,19 @@
     const $ = (id) => document.getElementById(id);
     const output = $("output");
     const buttons = ["sendBtn", "streamBtn", "failBtn", "recoverBtn"].map($);
+    const MODEL_LABELS = {
+      "gpt-4o-mini": "GPT-4o mini",
+      "gpt-4o": "GPT-4o",
+      "claude-3-5-haiku-latest": "Claude 3.5 Haiku",
+      "llama3.2": "Llama 3.2"
+    };
+    const TEAM_HINTS = {
+      rb_live_platform_demo: "Platform can send more requests and has a $25 monthly budget. It can use every demo model.",
+      rb_live_research_demo: "Research is slower, with a $10 monthly budget. It can use GPT-4o mini and Llama 3.2.",
+      rb_live_sandbox_demo: "Sandbox allows about 1 request per second and a $1 budget. It is the easiest team for seeing a limit."
+    };
+    const localHost = ["localhost", "127.0.0.1"].includes(location.hostname);
+    if (localHost) $("grafanaLink").hidden = false;
 
     function setBusy(busy) {
       buttons.forEach((btn) => { btn.disabled = busy; });
@@ -407,6 +510,42 @@
       ).join("");
     }
 
+    function explainResult(response, started, stream) {
+      const provider = response.headers.get("x-ratebudget-provider");
+      const failover = response.headers.get("x-ratebudget-failover-count") || "0";
+      const cost = response.headers.get("x-ratebudget-cost-usd");
+      const remaining = response.headers.get("x-ratebudget-remaining-usd");
+      const ms = (performance.now() - started).toFixed(0);
+      if (response.status === 429) {
+        return "This team hit its speed limit. Wait a moment, then send again. Sandbox reaches this fastest.";
+      }
+      if (response.status === 402) {
+        return "This team has used its monthly budget, so RateBudget refused the call.";
+      }
+      if (response.status === 403) {
+        return "This team is not allowed to use that model. Pick one of the models in the list, or switch teams.";
+      }
+      if (response.status === 401) {
+        return "The team key was missing or unknown, so the gateway refused the call.";
+      }
+      if (response.status >= 400) {
+        return "The gateway could not complete this request. The raw response below has the details.";
+      }
+      const providerNames = { openai: "OpenAI", anthropic: "Anthropic", ollama: "Ollama" };
+      const who = providerNames[provider] || "A provider";
+      const hop = failover === "0"
+        ? "No failover was needed."
+        : `The first provider failed, so the gateway moved on ${failover} time${failover === "1" ? "" : "s"}.`;
+      const money = stream
+        ? (remaining ? `About $${Number(remaining).toFixed(6)} remains on this team's budget.` : "Cost is recorded after the stream finishes.")
+        : (cost ? `This call cost $${cost}.` : "");
+      return `${who} answered in ${ms} ms. ${hop} ${money}`.trim();
+    }
+
+    function updateTeamHint() {
+      $("teamHint").textContent = TEAM_HINTS[$("apiKey").value] || "";
+    }
+
     async function loadModels() {
       const response = await fetch("/v1/models", {
         headers: { Authorization: "Bearer " + $("apiKey").value }
@@ -414,15 +553,19 @@
       if (!response.ok) return;
       const body = await response.json();
       const current = $("model").value;
-      $("model").innerHTML = (body.data || []).map((item) =>
-        `<option ${item.id === current ? "selected" : ""}>${item.id}</option>`
+      const models = body.data || [];
+      $("model").innerHTML = models.map((item) =>
+        `<option value="${item.id}" ${item.id === current ? "selected" : ""}>${MODEL_LABELS[item.id] || item.id}</option>`
       ).join("");
+      if (![...$("model").options].some((option) => option.value === current) && models[0]) {
+        $("model").value = models[0].id;
+      }
     }
 
     async function refresh() {
       const ready = await fetch("/ready").then((r) => r.json()).catch(() => null);
       const pill = $("readyPill");
-      pill.textContent = ready?.ready ? "Ready" : "Not ready";
+      pill.textContent = ready?.ready ? "Gateway is ready" : "Gateway is not ready";
       pill.classList.toggle("down", !ready?.ready);
 
       const overview = await fetch("/admin/overview", {
@@ -430,29 +573,41 @@
       }).then((r) => r.json()).catch(() => null);
 
       if (!overview || overview.detail) {
-        $("providers").textContent = "Admin overview unavailable.";
+        $("providers").textContent = "Open the operator key below if the live numbers do not load.";
         return;
       }
 
-      const names = ["openai", "anthropic", "ollama"];
-      $("providerOrbs").innerHTML = names.map((name) => {
-        const up = !!overview.providers[name];
-        return `<div class="orb ${up ? "" : "down"}"><strong>${up ? "Up" : "Down"}</strong><span>${name}</span></div>`;
+      if (overview.mock_providers) {
+        $("demoNotice").innerHTML = "<strong>This is a safe demo.</strong> The teams, keys, and model replies are samples. You can send prompts, hit a limit, or pretend a provider failed without using a real paid API key.";
+      } else {
+        $("demoNotice").innerHTML = "<strong>Live providers are on.</strong> Prompts from this page can reach the configured model backends and count against each team's budget.";
+      }
+
+      const names = [
+        ["openai", "OpenAI"],
+        ["anthropic", "Anthropic"],
+        ["ollama", "Ollama"]
+      ];
+      $("providerOrbs").innerHTML = names.map(([id, label]) => {
+        const up = !!overview.providers[id];
+        return `<div class="orb ${up ? "" : "down"}"><strong>${up ? "Available" : "Down"}</strong><span>${label} ${up ? "can take requests" : "will be skipped"}</span></div>`;
       }).join("");
 
-      $("providers").innerHTML = Object.entries(overview.providers).map(([name, up]) =>
-        `<b class="${up ? "" : "down"}">${name}${up ? "" : " down"}</b>`
-      ).join("");
+      $("providers").innerHTML = names.map(([id, label]) => {
+        const up = !!overview.providers[id];
+        return `<b class="${up ? "" : "down"}">${label}${up ? "" : " down"}</b>`;
+      }).join("");
 
       $("teams").innerHTML = overview.teams.map((team) => {
         const ratio = Math.min(1, team.budget.ratio || 0);
         const cls = ratio >= 1 ? "bad" : (team.budget.warn ? "warn" : "");
+        const remaining = Math.max(0, (team.budget.cap_usd || 0) - (team.budget.spent_usd || 0));
         return `<article class="team">
           <header>
             <strong>${team.name}</strong>
-            <span class="muted">${team.rate_limit.requests_per_second} rps · burst ${team.rate_limit.burst}</span>
+            <span class="muted">${team.rate_limit.requests_per_second} request${team.rate_limit.requests_per_second === 1 ? "" : "s"}/sec</span>
           </header>
-          <div class="muted">$${team.budget.spent_usd.toFixed(6)} / $${team.budget.cap_usd.toFixed(2)}</div>
+          <div class="muted">$${team.budget.spent_usd.toFixed(4)} spent of $${team.budget.cap_usd.toFixed(2)} · $${remaining.toFixed(4)} left</div>
           <div class="bar ${cls}"><span style="width:${(ratio * 100).toFixed(1)}%"></span></div>
         </article>`;
       }).join("");
@@ -462,24 +617,25 @@
       ).slice(0, 6);
       $("events").innerHTML = recent.length
         ? recent.map((event) =>
-            `<div>${event.team} · ${event.provider} · ${event.model} · $${Number(event.cost_usd || 0).toFixed(6)}</div>`
+            `<div>${event.team} asked ${event.model}. ${event.provider} answered and charged $${Number(event.cost_usd || 0).toFixed(6)}.</div>`
           ).join("")
-        : `<div class="muted">No recent requests yet.</div>`;
+        : `<div class="muted">No calls yet. Send a prompt to see one here.</div>`;
     }
 
     function headerChips(response, started) {
       return [
-        { label: `HTTP ${response.status}`, bad: response.status >= 400 },
+        { label: response.status < 400 ? "Answered" : `Stopped · HTTP ${response.status}`, bad: response.status >= 400 },
         { label: `${(performance.now() - started).toFixed(0)} ms` },
         { label: response.headers.get("x-ratebudget-provider") || "no provider" },
-        { label: `failover ${response.headers.get("x-ratebudget-failover-count") || "0"}` },
-        { label: `$${response.headers.get("x-ratebudget-cost-usd") || "-"}` }
+        { label: (response.headers.get("x-ratebudget-failover-count") || "0") === "0" ? "no failover" : `failover ${response.headers.get("x-ratebudget-failover-count")}` },
+        { label: response.headers.get("x-ratebudget-cost-usd") ? `$${response.headers.get("x-ratebudget-cost-usd")}` : "cost pending" }
       ];
     }
 
     async function send(stream) {
       setBusy(true);
-      setReply(stream ? "Streaming…" : "Sending…", [{ label: "in flight" }]);
+      setReply(stream ? "Streaming the answer…" : "Sending the prompt through RateBudget…", [{ label: "in flight" }]);
+      $("resultPlain").textContent = "Checking the team, speed limit, and budget, then asking a model.";
       output.textContent = stream ? "Streaming…" : "Sending…";
       const started = performance.now();
       try {
@@ -538,8 +694,10 @@
             setReply(assembled || "Streaming…", chips);
           }
         }
+        $("resultPlain").textContent = explainResult(response, started, stream);
       } catch (error) {
         setReply(String(error), [{ label: "request failed", bad: true }]);
+        $("resultPlain").textContent = "The browser could not reach the gateway.";
         output.textContent = String(error);
       } finally {
         setBusy(false);
@@ -551,6 +709,7 @@
     $("streamBtn").onclick = () => send(true);
     $("failBtn").onclick = async () => {
       setBusy(true);
+      $("resultPlain").textContent = "Marking OpenAI as down, then sending the prompt so you can see the backup provider.";
       await fetch("/admin/providers/openai/fail?status_code=503", {
         method: "POST",
         headers: { "X-Admin-Key": $("adminKey").value }
@@ -565,13 +724,15 @@
           headers: { "X-Admin-Key": $("adminKey").value }
         });
       }
-      setReply("Providers recovered.", [{ label: "recovered" }]);
-      output.textContent = "Providers recovered.";
+      setReply("Providers are available again.", [{ label: "restored" }]);
+      $("resultPlain").textContent = "OpenAI, Anthropic, and Ollama can take requests again. Send another prompt to confirm OpenAI answers first.";
+      output.textContent = "Providers restored.";
       setBusy(false);
       refresh();
     };
-    $("apiKey").onchange = () => { loadModels(); refresh(); };
+    $("apiKey").onchange = () => { updateTeamHint(); loadModels(); refresh(); };
     $("adminKey").onchange = refresh;
+    updateTeamHint();
     loadModels();
     refresh();
     setInterval(refresh, 4000);
