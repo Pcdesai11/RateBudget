@@ -69,6 +69,10 @@ class GatewayConfig(BaseModel):
         provider_prices = self.pricing.get(provider, {})
         if model in provider_prices:
             return provider_prices[model]
+        # Live providers often return a dated snapshot ID such as gpt-4o-mini-2024-07-18.
+        for known, price in sorted(provider_prices.items(), key=lambda item: len(item[0]), reverse=True):
+            if model.startswith(known):
+                return price
         return Price(prompt=0.0, completion=0.0)
 
 

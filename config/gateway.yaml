@@ -12,9 +12,9 @@ pricing:
     gpt-4o: { prompt: 2.50, completion: 10.00 }
     gpt-4.1-mini: { prompt: 0.40, completion: 1.60 }
   anthropic:
-    claude-3-5-haiku-latest: { prompt: 0.80, completion: 4.00 }
-    claude-3-5-sonnet-latest: { prompt: 3.00, completion: 15.00 }
-    claude-sonnet-4-0: { prompt: 3.00, completion: 15.00 }
+    claude-haiku-5-5: { prompt: 0.10, completion: 0.50 }
+    claude-sonnet-5-6: { prompt: 2.00, completion: 10.00 }
+    claude-haiku-4-5: { prompt: 1.00, completion: 5.00 }
   ollama:
     llama3.2: { prompt: 0.0, completion: 0.0 }
     llama3.1: { prompt: 0.0, completion: 0.0 }
@@ -24,16 +24,16 @@ models:
   gpt-4o-mini:
     routes:
       - { provider: openai, model: gpt-4o-mini }
-      - { provider: anthropic, model: claude-3-5-haiku-latest }
+      - { provider: anthropic, model: claude-haiku-5-5 }
       - { provider: ollama, model: llama3.2 }
   gpt-4o:
     routes:
       - { provider: openai, model: gpt-4o }
-      - { provider: anthropic, model: claude-3-5-sonnet-latest }
+      - { provider: anthropic, model: claude-sonnet-5-6 }
       - { provider: ollama, model: llama3.1 }
-  claude-3-5-haiku-latest:
+  claude-haiku-5-5:
     routes:
-      - { provider: anthropic, model: claude-3-5-haiku-latest }
+      - { provider: anthropic, model: claude-haiku-5-5 }
       - { provider: openai, model: gpt-4o-mini }
       - { provider: ollama, model: llama3.2 }
   llama3.2:
@@ -57,7 +57,7 @@ teams:
     allowed_models:
       - gpt-4o-mini
       - gpt-4o
-      - claude-3-5-haiku-latest
+      - claude-haiku-5-5
       - llama3.2
 
   - id: research

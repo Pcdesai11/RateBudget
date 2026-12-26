@@ -79,3 +79,17 @@ def test_admin_overview(client):
     assert response.status_code == 200
     body = response.json()
     assert {team["id"] for team in body["teams"]} == {"platform", "research", "sandbox"}
+
+
+def test_price_for_dated_openai_snapshot():
+    from pathlib import Path
+
+    from app.config import load_config
+
+    config = load_config(Path("config/gateway.yaml"))
+    exact = config.price_for("openai", "gpt-4o-mini")
+    dated = config.price_for("openai", "gpt-4o-mini-2024-07-18")
+    full = config.price_for("openai", "gpt-4o")
+    assert dated.prompt == exact.prompt
+    assert dated.completion == exact.completion
+    assert full.prompt != exact.prompt
